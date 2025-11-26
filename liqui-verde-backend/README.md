@@ -179,7 +179,43 @@ El sistema garantiza:
 - Maximizar sostenibilidad (modo `IMPACT_ONLY`)  
 - Maximizar sostenibilidad + ahorro (modo `IMPACT_AND_SAVINGS`)  
 
-  
+-------------------------------------------
+## Lógica Sistema de Scoring de Sostenibilidad
+
+El backend incluye un sistema propio para calcular un **puntaje único de sostenibilidad (0–1)** a partir de la información oficial entregada por Open Food Facts.  
+Este puntaje unificado permite comparar productos de forma simple y usarlo como parte de la optimización.
+
+### ¿Qué datos se consideran?
+El sistema combina tres indicadores:
+
+- **EcoScore (A–E):** impacto ambiental del producto  
+- **NutriScore (A–E):** calidad nutricional  
+- **NOVA (1–4):** nivel de procesamiento del alimento  
+
+Cada uno se transforma internamente a un valor entre **0 y 1**, donde 1 es más sostenible/saludable.
+
+### Lógica general del cálculo
+
+1. Cada indicador se convierte a un puntaje numérico usando mapeos establecidos.  
+2. El **EcoScore** recibe un peso mayor (configurable), porque es el indicador más directamente relacionado con sostenibilidad ambiental.  
+3. Los puntajes convertidos se promedian para generar un único score final.  
+4. El resultado se **clampa** entre 0 y 1 y se **redondea** a los decimales configurados.
+
+### Objetivo
+
+El objetivo del sistema es:
+
+- Homogeneizar datos ambientales, nutricionales y de procesamiento.  
+- Producir un puntaje simple, comparable y utilizable en el algoritmo de optimización.  
+- Permitir combinar factores **económicos** (precio) y **ambientales** (sostenibilidad) dentro de la mochila 0/1.
+
+El resultado final es un único valor entre **0–1**, donde:
+
+- **1.0** → producto más sostenible  
+- **0.0** → producto menos sostenible  
+
+Este score se utiliza tanto para mostrar información al usuario como para soportar la lógica de optimización.
+
  --------------------------
 # Uso de IA en este proyecto
 Este backend utilizó IA para:
