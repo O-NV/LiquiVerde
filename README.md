@@ -1,0 +1,1 @@
+Este proyecto contiene la solución a una prueba técnica de Grupo Lagos. Consiste en una plataforma de retail inteligente que ayuda a los consumidores a ahorrar dinero mientras toman decisiones de compra sostenibles, optimizando simultáneamente el presupuesto y el impacto ambiental y social.
