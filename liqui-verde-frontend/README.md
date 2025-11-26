@@ -39,6 +39,10 @@ cd frontend
 npm install
 ```
 
+# Variables de Entorno
+```bash
+/public/env.js
+```
 # Ejecución en Local 
 ```bash
 ng serve
