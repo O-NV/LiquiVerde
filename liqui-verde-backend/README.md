@@ -1,98 +1,189 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Plataforma de Retail Inteligente — Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Backend desarrollado en **NestJS**, encargado de:
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+- Integrar datos de **Open Food Facts** y **Open Food Prices**
+- Normalizar y enriquecer información de productos
+- Calcular un **puntaje de sostenibilidad** unificado (0–1)
+- Ejecutar la **optimización multi-objetivo** (ahorro + sostenibilidad)
+- Exponer APIs REST para ser consumidas por el frontend
 
-## Description
+La plataforma permite crear listas de compras más económicas y sostenibles.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
+# Tecnologías
 
-```bash
-$ npm install
-```
+- **NestJS**
+- **TypeScript**
+- **Axios**
+- **Open Food Facts API**
+- **Open Food Prices API**
+- **Dynamic Programming (0/1 Knapsack)** para optimización
 
-## Compile and run the project
+---
+
+# Requisitos
+
+- Node.js **v20.18.3**  
+- npm **10.8.2**  
+
+Para verificar:
 
 ```bash
-# development
-$ npm run start
+node -v
+npm -v
+````
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
+# Variables de Entorno
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+.env.example
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+# Instalación
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+git clone <URL_DEL_REPO>
+cd backend
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+# Ejecutar en desarrollo
+```bash
+npm run start:dev
+```
 
-## Resources
+El backend se ejecutará en: http://localhost:3000
 
-Check out a few resources that may come in handy when working with NestJS:
+---------------------------------------------------
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Módulos principales:
 
-## Support
+### Products
+- Obtiene datos desde OpenFoodFacts y OpenFoodPrices
+- Normaliza ecoScore, nutriScore y NOVA
+- Extrae advertencias
+- Construye el DTO final para el frontend
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### Sustainability
+-Convierte letras A–E → puntajes numéricos
+- Convierte NOVA (1–4) → puntajes
+- Aplica peso configurable al ecoScore
+- Calcula el score final ∈ [0, 1]
 
-## Stay in touch
+### Optimization
+- Implementa mochila 0/1 con Dynamic Programming
+- Permite dos modos:
+- impacto ambiental
+- impacto + ahorro
+- Calcula métricas: ahorro absoluto/relativo e impacto delta
+### Integrations
+- Clientes para APIs externas
+- Lógica de red y parsing
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+----------------------------
+# Lógica de Optimización
+La optimización del backend está basada en el **algoritmo clásico de la mochila 0/1 (0/1 Knapsack)**, adaptado al problema de seleccionar productos dentro de un presupuesto limitado.
 
-## License
+### Comparación directa con la mochila clásica
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+| Problema de Mochila | Plataforma LiquiVerde |
+|----------------------|----------------------------------|
+| Capacidad máxima de la mochila | **Presupuesto del usuario** |
+| Peso de cada objeto | **Precio de cada producto** |
+| Valor del objeto | **Score (sostenibilidad y/o ahorro)** |
+
+Como en la mochila clásica, cada unidad se modela como una decisión binaria:
+
+- **1** → incluir la unidad del producto en la compra optimizada  
+- **0** → no incluirla  
+
+No se trabajan porcentajes ni cantidades fraccionadas: siempre es **incluir o no incluir** cada unidad disponible.
+
+### Cómo se calcula el “valor” de cada unidad
+
+El valor (beneficio) de cada unidad depende del **modo de optimización seleccionado**:
+
+#### Modo 1: `IMPACT_ONLY`
+Solo se considera la **sostenibilidad** del producto.
+
+- Se ignora el precio como factor de decisión.
+- El valor del ítem = `sustainabilityScore` (0–1).
+- El algoritmo prioriza los productos más sostenibles dentro del presupuesto.
+
+#### Modo 2: `IMPACT_AND_SAVINGS`
+Combina **ahorro económico** + **sostenibilidad** en un único puntaje.
+
+- Se calcula un *score económico* para saber qué tan barato es el producto.
+- Se mezcla con el *score de sostenibilidad* mediante pesos configurables.
+- Resultado: un valor compuesto usado por la mochila.
+
+Esto permite equilibrar dos objetivos:
+1. Aumentar el impacto positivo ambiental  
+2. Reducir el costo total de la compra  
+
+
+### Conversión a unidades 0/1
+
+Si un producto tiene `quantity = 3`, internamente se descompone en:
+
+- unidad 1 → decisión 1/0  
+- unidad 2 → decisión 1/0  
+- unidad 3 → decisión 1/0  
+
+Esto permite que la optimización seleccione **parte** de las unidades si eso mejora el resultado final.
+
+---
+
+### Aplicación del algoritmo 0/1 Knapsack
+
+Se construye una tabla `dp[i][w]` donde:
+
+- `i` = unidades consideradas hasta ese punto  
+- `w` = presupuesto disponible convertido a centavos  
+- `dp[i][w]` = mejor valor alcanzado sin exceder ese presupuesto  
+
+Para cada unidad, el algoritmo decide:
+
+- **No incluirla** → conserva `dp[i - 1][w]`
+- **Incluirla** (si el precio lo permite) → `value + dp[i - 1][w - price]`
+
+La mejor de ambas opciones queda guardada.
+
+---
+
+### Reconstrucción de la solución (qué productos se eligen)
+
+Al final se recorre la tabla `dp` desde la última celda hacia atrás:
+
+- Si `dp[i][w]` es distinto a `dp[i - 1][w]`, significa que la unidad fue seleccionada.
+- Se descuenta su precio y se continúa hacia atrás.
+- Se acumulan las unidades seleccionadas por producto.
+
+El resultado final indica **cuántas unidades elegir de cada producto**.
+
+---
+
+### Resultado de la Optimización
+
+La respuesta incluye:
+
+- **Unidades seleccionadas** por producto  
+- **Costo total optimizado**  
+- **Ahorro absoluto** y **porcentual**  
+- **Impacto ambiental optimizado**  
+- **Variación del impacto** (+ / –)  
+
+El sistema garantiza:
+
+- No exceder el presupuesto  
+- Maximizar sostenibilidad (modo `IMPACT_ONLY`)  
+- Maximizar sostenibilidad + ahorro (modo `IMPACT_AND_SAVINGS`)  
+
+  
+ --------------------------
+# Uso de IA en este proyecto
+Este backend utilizó IA para:
+- Crear documentación técnica y comentarios de código
+- Proponer estructuras de DTOs e interfaces
+- Ayudar con la redacción del README
+- Analizar información de APIs externas 
