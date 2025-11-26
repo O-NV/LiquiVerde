@@ -1,0 +1,59 @@
+<section class="home">
+
+  <!-- TABS -->
+  <div class="home__tabs">
+    <button class="home__tab"
+            [class.home__tab--active]="activeTab === 'search'"
+            (click)="setTab('search')">
+      <div class="home__tab-content">
+        <mat-icon>search</mat-icon> Buscar Productos
+      </div>
+    </button>
+
+    <button class="home__tab"
+            [class.home__tab--active]="activeTab === 'list'"
+            (click)="setTab('list')">
+      <div class="home__tab-content">
+        <mat-icon>shopping_cart</mat-icon> Lista Actual
+      </div>
+    </button>
+
+    <button class="home__tab"
+            [class.home__tab--active]="activeTab === 'saved'"
+            (click)="setTab('saved')">
+      <div class="home__tab-content">
+        <mat-icon>list_alt</mat-icon> Listas Guardadas
+      </div>
+    </button>
+  </div>
+
+  <!-- TAB 1: Buscar -->
+  <ng-container *ngIf="activeTab === 'search'">
+
+    <app-product-scanner
+      (searchState)="onProductLoaded($event)">
+    </app-product-scanner>
+
+    <app-product-detail
+      [product]="product"
+      [isLoading]="isLoading"
+      [errorMessage]="errorMessage"
+      (clear)="clearProduct()"
+      (addToList)="onAddProductToList($event)">
+    </app-product-detail>
+
+  </ng-container>
+
+  <!-- TAB 2: Lista Actual -->
+  <ng-container *ngIf="activeTab === 'list'">
+    <app-list></app-list>
+  </ng-container>
+
+  <!-- TAB 3: Listas Guardadas -->
+  <ng-container *ngIf="activeTab === 'saved'">
+    <app-saved-lists
+      (openAndOptimize)="openSavedList($event)"
+    ></app-saved-lists>
+  </ng-container>
+
+</section>

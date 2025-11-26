@@ -1,0 +1,62 @@
+<mat-card class="product-scanner">
+
+  <mat-card-header>
+    <mat-card-title class="product-scanner__title">
+      Buscar Producto
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+
+    <div class="product-scanner__search-row">
+
+      <mat-form-field class="product-scanner__search-field" appearance="fill">
+        <mat-label>Código de barras</mat-label>
+
+        <input
+          matInput
+          [(ngModel)]="barcode"
+          name="barcode"
+          placeholder="Ej: 7501234567890..."
+          (keydown.enter)="onSearch()"
+        />
+
+        <button
+          mat-icon-button
+          matSuffix
+          aria-label="Buscar producto"
+          (click)="onSearch()"
+        >
+          <mat-icon>search</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button
+        matButton="filled"
+        type="button"
+        class="product-scanner__search-button app-btn app-btn-primary"
+        (click)="onSearch()"
+      >
+        <mat-icon class="product-scanner__search-button-icon">search</mat-icon>
+        <span>Buscar</span>
+      </button>
+
+    </div>
+
+    <div class="product-scanner__quick">
+      <p class="product-scanner__quick-label">Escaneo rápido:</p>
+
+      <button
+        *ngFor="let item of quickScanItems"
+        class="product-scanner__quick-chip"
+        (click)="onQuickScan(item.code)"
+      >
+        <mat-icon>qr_code_scanner</mat-icon>
+        {{ item.label }}
+      </button>
+    </div>
+
+
+  </mat-card-content>
+
+</mat-card>

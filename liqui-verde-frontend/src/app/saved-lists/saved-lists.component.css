@@ -1,0 +1,124 @@
+.saved-lists {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.saved-lists__header-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 16px 20px;
+}
+
+.saved-lists__header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.saved-lists__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.saved-lists__subtitle {
+  margin: 4px 0 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.saved-lists__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.saved-lists__card {
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  padding: 16px 18px 18px;
+}
+
+.saved-lists__card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.saved-lists__card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.saved-lists__date-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.saved-lists__date-row mat-icon {
+  font-size: 18px;
+}
+
+.saved-lists__info-group {
+  border-radius: 12px;
+  background: #f9fafb;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.saved-lists__info-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.saved-lists__info-row mat-icon {
+  font-size: 18px;
+}
+
+.saved-lists__info-row--highlight {
+  background: #ecfdf5;
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+
+.saved-lists__info-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.saved-lists__footer {
+  margin-top: 8px;
+}
+
+.app-btn-full {
+  width: 100%;
+}
+
+.saved-lists__empty-card {
+  text-align: center;
+  padding: 24px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--text-secondary);
+}

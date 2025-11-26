@@ -1,0 +1,10 @@
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #ecfdf5, #f0fdfa, #e0f7fa);
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}

@@ -1,0 +1,124 @@
+<div class="list-optimized">
+
+  <div class="list-optimized__back">
+    <button
+      type="button"
+      class="app-btn app-btn-secondary"
+      (click)="onBack()"
+    >
+      <mat-icon>arrow_back</mat-icon>
+      Volver a mi lista
+    </button>
+  </div>
+
+  <mat-card class="list-optimized__card list-optimized__card--header">
+    <div class="list-optimized__header-icon">
+      <mat-icon>eco</mat-icon>
+    </div>
+    <div class="list-optimized__header-text">
+      <h2>{{ optimizationTitle }}</h2>
+      <p>{{ optimizationSubtitle }}</p>
+    </div>
+  </mat-card>
+
+  <div class="list-optimized__metrics">
+    <mat-card class="list-optimized__card list-optimized__metric">
+      <div class="metric-label">Costo de la lista completa</div>
+      <div class="metric-value">
+        €{{ result.baselineCost | number:'1.2-2' }}
+      </div>
+      <div class="metric-sub">
+        Impacto Ambiental {{ result.baselineImpact | number:'1.2-2' }}
+      </div>
+    </mat-card>
+
+    <mat-card class="list-optimized__card list-optimized__metric">
+      <div class="metric-label">Presupuesto</div>
+      <div class="metric-value">
+        €{{ result.budget | number:'1.2-2' }}
+      </div>
+      <div class="metric-sub">
+        Usado: €{{ result.totalCost | number:'1.2-2' }}
+        ({{100 - budgetUsedPercent | number:'1.0-0' }}% del costo de la lista completa)
+      </div>
+    </mat-card>
+
+    <mat-card class="list-optimized__card list-optimized__metric">
+      <div class="metric-label">Ahorro</div>
+      <div class="metric-value">
+        €{{ result.savingsAbsolute | number:'1.2-2' }}
+      </div>
+      <div class="metric-sub">
+        Reducción: {{ result.savingsPercentage * 100 | number:'1.0-0' }}%
+      </div>
+    </mat-card>
+
+    <mat-card class="list-optimized__card list-optimized__metric">
+      <div class="metric-label">Impacto Ambiental</div>
+      <div class="metric-value">
+        ↓ {{ impactReduction | number:'1.2-2' }}
+      </div>
+    </mat-card>
+  </div>
+
+  <mat-card class="list-optimized__card">
+    <h3 class="list-optimized__section-title">
+      Lista Optimizada ({{ result.items.length }} productos diferentes)
+    </h3>
+
+    <div
+      class="list-optimized__item-card"
+      *ngFor="let item of result.items"
+    >
+      <div class="list-optimized__item-main">
+        <div class="list-optimized__item-info">
+          <div class="list-optimized__item-name">{{ item.name }}</div>
+          <div class="list-optimized__item-meta">
+            <span>€{{ item.price | number:'1.2-2' }}</span>
+            <span>•</span>
+            <span>{{ (item.sustainabilityScore * 100) | number:'1.0-0' }}%</span>
+          </div>
+          <div class="list-optimized__item-sub">
+            {{ item.selectedQuantity }} de {{ item.quantity }} ·
+            Subtotal:
+            €{{ (item.price * item.selectedQuantity) | number:'1.2-2' }}
+          </div>
+        </div>
+
+        <div class="list-optimized__item-status">
+          <mat-icon>check_circle</mat-icon>
+          <span>{{ item.selectedQuantity }} de {{ item.quantity }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-optimized__footer-summary">
+      <div>
+        <div class="list-optimized__summary-label">Total</div>
+        <div class="list-optimized__summary-value">
+          €{{ result.totalCost | number:'1.2-2' }}
+        </div>
+      </div>
+      <div>
+        <div class="list-optimized__summary-label">
+          Puntuación de Sostenibilidad
+        </div>
+        <div class="list-optimized__summary-value">
+          {{ result.totalCompositeScore | number:'1.2-2' }}
+        </div>
+      </div>
+    </div>
+  </mat-card>
+
+  <div class="list-optimized__bottom-actions">
+    <button
+      type="button"
+      class="app-btn app-btn-primary list-optimized__bottom-btn"
+      (click)="onSave()"
+    >
+      <mat-icon>save</mat-icon>
+      Guardar Lista
+    </button>
+  </div>
+
+</div>

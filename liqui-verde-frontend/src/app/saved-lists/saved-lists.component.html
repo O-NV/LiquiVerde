@@ -1,0 +1,79 @@
+<div class="saved-lists">
+  <mat-card class="saved-lists__header-card">
+    <div class="saved-lists__header-content">
+      <div>
+        <h2 class="saved-lists__title">Mis Listas Guardadas</h2>
+        <p class="saved-lists__subtitle">
+          Gestiona y optimiza tus listas de compras
+        </p>
+      </div>
+    </div>
+  </mat-card>
+
+
+
+  <div class="saved-lists__grid" *ngIf="savedLists.length; else emptyState">
+    <mat-card
+      class="saved-lists__card"
+      *ngFor="let list of savedLists"
+    >
+      <div class="saved-lists__card-header">
+        <div class="saved-lists__card-title">
+          {{ list.name }}
+        </div>
+        <button mat-icon-button color="warn" (click)="deleteList(list)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <div class="saved-lists__date-row">
+        <mat-icon>calendar_today</mat-icon>
+        <span>{{ list.createdAt | date:'d \'de\' MMMM \'de\' y' }}</span>
+      </div>
+
+      <div class="saved-lists__info-group">
+        <div class="saved-lists__info-row">
+          <mat-icon>shopping_cart</mat-icon>
+          <span>Productos escogidos en la última optimización</span>
+          <span class="saved-lists__info-value">
+            {{ getProductCount(list) }}
+          </span>
+        </div>
+
+        <div class="saved-lists__info-row saved-lists__info-row--highlight">
+          <mat-icon>attach_money</mat-icon>
+          <span>Presupuesto</span>
+          <span class="saved-lists__info-value">
+            {{ list.budget ?? '—' | currency:'EUR' }}
+          </span>
+        </div>
+
+        <div class="saved-lists__info-row">
+          <mat-icon>payments</mat-icon>
+          <span>Costo total última optimización</span>
+          <span class="saved-lists__info-value">
+            {{ getTotalCost(list) | currency:'EUR' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="saved-lists__footer">
+        <button
+          type="button"
+          class="app-btn app-btn-primary app-btn-full"
+          (click)="onOpen(list.id)"
+        >
+          <mat-icon>shopping_cart</mat-icon>
+          Abrir y Optimizar
+        </button>
+      </div>
+    </mat-card>
+  </div>
+  <ng-template #emptyState>
+    <mat-card class="saved-lists__empty-card">
+      <p>No tienes listas guardadas todavía.</p>
+      <p>Crea una lista, optimízala y guárdala desde la pestaña "Lista Actual".</p>
+    </mat-card>
+  </ng-template>
+
+</div>

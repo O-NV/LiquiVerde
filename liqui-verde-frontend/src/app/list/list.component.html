@@ -1,0 +1,200 @@
+<div class="list">
+  <ng-container *ngIf="!optimizedResult; else optimizedView">
+    <mat-card class="list__card list__card--header">
+      <div class="list__header">
+        <mat-form-field appearance="fill" class="list__name-field">
+            <mat-label>Nombre de la Lista</mat-label>
+
+            <input
+                matInput
+                type="text"
+                [ngModel]="list?.name"
+                (ngModelChange)="onNameChange($event)"
+                [class.invalid]="nameTouched && !isNameValid"
+                (blur)="nameTouched = true"
+            />
+
+            <mat-error *ngIf="nameTouched && !isNameValid">
+                Debes ingresar un nombre para la lista.
+            </mat-error>
+            </mat-form-field>
+
+
+
+        <div class="list__header-actions">
+          <button
+            type="button"
+            class="app-btn app-btn-secondary"
+            (click)="onNewList()"
+            >
+            <mat-icon>note_add</mat-icon>
+            Nueva Lista
+         </button>
+
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="list__card">
+      <h3 class="list__section-title">Configuración de Presupuesto</h3>
+
+        <mat-form-field appearance="fill" class="list__budget-field">
+        <mat-label>Presupuesto Máximo para Optimización</mat-label>
+
+        <input
+            matInput
+            type="number"
+            [ngModel]="list?.budget"
+            (ngModelChange)="onBudgetChange($event)"
+            [class.invalid]="budgetTouched && !isBudgetValid"
+        />
+
+        <span matTextPrefix>€&nbsp;</span>
+
+        <mat-error *ngIf="budgetTouched && !isBudgetValid">
+            Debes ingresar un presupuesto válido mayor a 0.
+        </mat-error>
+        </mat-form-field>
+
+
+
+      <div class="list__summary">
+        <div>
+          <span class="list__summary-label">Costo Total de la Lista</span>
+          <span class="list__summary-value">
+            €{{ totalCost | number:'1.2-2' }}
+          </span>
+        </div>
+        <div>
+          <span class="list__summary-label">Sostenibilidad Promedio</span>
+          <span class="list__summary-value">
+            {{ (avgSustainability * 100) | number:'1.0-0' }}%
+          </span>
+        </div>
+      </div>
+
+      <!-- mnsaje de presupuesto excedido -->
+      <div *ngIf="budgetExceeded" class="list__alert">
+        <div class="list__alert-icon">
+          <mat-icon>trending_up</mat-icon>
+        </div>
+        <div class="list__alert-text">
+          <div class="list__alert-title">
+            El costo excede el presupuesto por
+            €{{ budgetDiff | number:'1.2-2' }}
+          </div>
+          <div class="list__alert-subtitle">
+            La optimización ajustará la lista para cumplir con tu presupuesto máximo.
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="list__card">
+      <h3 class="list__section-title">
+        Productos en la Lista ({{ list?.items?.length || 0 }})
+      </h3>
+
+      <ng-container *ngIf="list?.items?.length; else emptyList">
+        <div
+          class="list__item-card"
+          *ngFor="let item of list?.items"
+        >
+          <div class="list__item-main">
+            <div class="list__item-info">
+              <div class="list__item-name">{{ item.name }}</div>
+              <div class="list__item-meta">
+                <span>
+                  {{ (item.sustainabilityScore * 100) | number:'1.0-0' }}% sostenibilidad
+                </span>
+              </div>
+              <div class="list__item-subtotal">
+                Subtotal
+              </div>
+            </div>
+
+            <div class="list__item-actions">
+              <div class="list__qty-control">
+                <button mat-icon-button (click)="decreaseQuantity(item.barcode, item.quantity)">
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <span>{{ item.quantity }}</span>
+                <button mat-icon-button (click)="increaseQuantity(item.barcode, item.quantity)">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+
+              <div class="list__item-price">
+                €{{ (item.price * item.quantity) | number:'1.2-2' }}
+              </div>
+
+              <button mat-icon-button color="warn" (click)="removeItem(item.barcode)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #emptyList>
+        <div class="list__empty">
+          No tienes productos en la lista todavía.
+        </div>
+      </ng-template>
+    </mat-card>
+
+
+    <mat-card class="list__card">
+        <h3 class="list__section-title">Optimizar Lista</h3>
+        <p class="list__opt-text">
+            Selecciona el criterio de optimización. La optimización ajustará los productos para cumplir con tu presupuesto.
+        </p>
+
+        <div class="list__form-error" *ngIf="optimizeError">
+            <mat-icon>error_outline</mat-icon>
+            <span>{{ optimizeError }}</span>
+        </div>
+
+      <div class="list__opt-buttons">
+        <button
+          type="button"
+          class="list__opt-card mat-mdc-button-base"
+          (click)="optimize('impact')"
+        >
+          <mat-icon>eco</mat-icon>
+          <div>
+            <div class="list__opt-title">Impacto Ambiental</div>
+            <div class="list__opt-subtitle">
+              Prioriza productos con mejor puntuación de sostenibilidad
+            </div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="list__opt-card mat-mdc-button-base"
+          (click)="optimize('impact_and_savings')"
+        >
+          <mat-icon>analytics</mat-icon>
+          <div>
+            <div class="list__opt-title">Ahorros + Impacto</div>
+            <div class="list__opt-subtitle">
+              Equilibra el ahorro económico con la sostenibilidad
+            </div>
+          </div>
+        </button>
+      </div>
+    </mat-card>
+
+  </ng-container>
+
+  <ng-template #optimizedView>
+    <app-list-optimized
+      [result]="optimizedResult!"
+      [mode]="lastOptimizationMode"
+      (back)="backToList()"
+      (save)="saveList()"
+    ></app-list-optimized>
+  </ng-template>
+
+</div>

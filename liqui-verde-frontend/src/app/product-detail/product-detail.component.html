@@ -1,0 +1,188 @@
+<mat-card class="product-detail">
+
+  <ng-container *ngIf="isLoading">
+    <mat-card-content>
+      <div class="product-detail__state">
+        <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+        <p>Cargando producto...</p>
+      </div>
+    </mat-card-content>
+  </ng-container>
+
+  <ng-container *ngIf="!isLoading && errorMessage">
+    <mat-card-content>
+      <div class="product-detail__state product-detail__state--error">
+        <p>{{ errorMessage }}</p>
+      </div>
+    </mat-card-content>
+  </ng-container>
+
+  <ng-container *ngIf="!isLoading && !errorMessage && product; else emptyState">
+    <mat-card-content>
+      <div class="product-detail__card">
+        <div class="product-detail__header">
+          <div class="product-detail__image-wrapper">
+            <img
+              [src]="product!.imageUrl || 'assets/img/product-placeholder.png'"
+              [alt]="product!.name || 'Producto'"
+            />
+          </div>
+
+          <div class="product-detail__info">
+            <h2 class="product-detail__name">{{ product!.name }}</h2>
+            <p class="product-detail__brand" *ngIf="product!.brand">
+              {{ product!.brand }}
+            </p>
+
+            <div class="product-detail__price-row" *ngIf="product!.prices.length">
+              <span class="product-detail__price">
+                {{ product!.prices[0].price | number: '1.2-2' }}
+                {{ product!.prices[0].currency }}
+              </span>
+              <span
+                class="product-detail__date"
+                *ngIf="product!.prices[0].date"
+              >
+                {{ product!.prices[0].date | date: 'dd/MM/yyyy' }}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="product-detail__close"
+            (click)="onClear()"
+          >
+            Cerrar
+          </button>
+        </div>
+
+        <div class="product-detail__section product-detail__section--light">
+          <div class="product-detail__section-title">
+            <mat-icon>inventory_2</mat-icon>
+            <span>Información Nutricional</span>
+          </div>
+
+          <div class="product-detail__grid">
+            <div class="metric">
+              <span class="metric__label">Nutri-Score</span>
+              <div *ngIf="product!.nutrition.nutriScore; else noNutri">
+                <span class="nutri-score__badge">
+                  {{ product!.nutrition!.nutriScore | uppercase }}
+                </span>
+              </div>
+              <ng-template #noNutri>
+                <span class="metric__value">Sin datos</span>
+              </ng-template>
+            </div>
+
+            <div class="metric">
+              <span class="metric__label">Grupo NOVA </span>
+              <span class="nova__badge" *ngIf="product!.nutrition.novaGroup; else noNova">
+                {{ product!.nutrition!.novaGroup }}
+              </span>
+              <ng-template #noNova>
+                <span class="metric__value">Sin datos</span>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-detail__section product-detail__section--sustainability">
+          <div class="product-detail__section-title">
+            <mat-icon>eco</mat-icon>
+            <span>Sostenibilidad</span>
+          </div>
+
+          <div class="product-detail__grid">
+            <div class="metric">
+              <span class="metric__label">Eco-Score</span>
+
+              <ng-container *ngIf="product!.sustainability.ecoScore; else noEco">
+                <div class="eco-score">
+                  <span class="eco-score__badge">
+                    {{ product!.sustainability!.ecoScore | uppercase }}
+                  </span>
+                  <span class="metric__sub" *ngIf="product!.sustainability!.ecoScoreScore !== null">
+                    {{ product!.sustainability!.ecoScoreScore }}/100
+                  </span>
+                </div>
+              </ng-container>
+
+              <ng-template #noEco>
+                <span class="metric__value">Sin datos</span>
+              </ng-template>
+            </div>
+
+            <div class="metric">
+              <span class="metric__label">Puntuación</span>
+              <span class="metric__value">
+                {{ getSustainabilityLabel(product!.sustainability.score) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="product-detail__row">
+            <span class="metric__label">Empaque reciclable</span>
+            <span class="metric__value">
+              {{
+                product!.sustainability.packagingRecyclable
+                  ? 'Empaque reciclable'
+                  : 'No reciclable'
+              }}
+            </span>
+          </div>
+
+          <div
+            class="product-detail__impact"
+            *ngIf="product!.sustainability.score !== null &&
+                   product!.sustainability.score !== undefined"
+          >
+            <div class="product-detail__impact-header">
+              <span class="metric__label">Impacto Ambiental</span>
+              <span class="metric__value">
+                {{ getImpactPercent(product!.sustainability!.score) }}%
+              </span>
+            </div>
+            <div class="product-detail__impact-bar">
+              <div
+                class="product-detail__impact-bar-fill"
+                [style.width.%]="getImpactPercent(product!.sustainability!.score)"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-detail__barcode">
+          <mat-icon>info</mat-icon>
+          <span>Código de barras: {{ product!.barcode }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="product-detail__add-button"
+          (click)="onAddToList()"
+        >
+          <mat-icon>add</mat-icon>
+          <span>Agregar a Mi Lista</span>
+        </button>
+      </div>
+    </mat-card-content>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <mat-card-content>
+      <div class="product-detail__empty">
+        <div class="product-detail__empty-icon">
+          <mat-icon>crop_free</mat-icon>
+        </div>
+        <h3>Escanea o busca un producto</h3>
+        <p>
+          Ingresa el código de barras para ver
+          información detallada sobre nutrición, sostenibilidad y precios
+        </p>
+      </div>
+    </mat-card-content>
+  </ng-template>
+
+</mat-card>
